@@ -9,8 +9,8 @@
 
 #include <array>
 #include <cstdint>
-#include <cstdint>
 #include <expected>
+#include <memory>
 #include <optional>
 #include <span>
 #include <string_view>
@@ -337,7 +337,7 @@ public:
     static Result<IdentityKeyPair> generate_identity();
     
     // Create signed prekey
-    static Result<std::pair<X25519PublicKey, Ed25519PublicKey>> generate_signed_prekey(
+    static Result<std::pair<X25519PublicKey, Ed25519PrivateKey>> generate_signed_prekey(
         const IdentityKeyPair& identity
     );
     
