@@ -15,6 +15,8 @@
 #define VEIL_UI_COMPONENTS_MACOS_WINDOW_CONTROLS_HPP
 
 #include <array>
+#include <chrono>
+#include <cstdint>
 #include <functional>
 #include <optional>
 #include <string_view>
@@ -152,6 +154,9 @@ struct Animation {
 
 namespace macos_window_controls {
 
+// Forward declaration
+class GPUContext;
+
 struct Layout {
     static constexpr float BUTTON_SIZE = 14.0f;
     static constexpr float BUTTON_GAP = 8.0f;
@@ -172,7 +177,7 @@ struct ControlButton {
     ControlType type;
     Color defaultColor;
     Color hoverColor = ColorPalette::WINDOW_CONTROL_HOVER;
-    Color pressedColor = ColorPalette::from_hex("#FFFFFF");
+    Color pressedColor = Color::from_hex("#FFFFFF");
     
     float width = Layout::BUTTON_SIZE;
     float height = Layout::BUTTON_SIZE;

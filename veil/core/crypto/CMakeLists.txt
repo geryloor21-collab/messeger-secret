@@ -1,12 +1,12 @@
 # Veil - Core Crypto Module
-add_library(veil_crypto STATIC
-    signal_protocol.hpp
-    # signal_protocol.cpp  # Would be implemented in full version
+add_library(veil_crypto INTERFACE)
+
+target_sources(veil_crypto INTERFACE
+    FILE_SET HEADERS
+    BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/..
+    FILES signal_protocol.hpp
 )
 
-target_include_directories(veil_crypto PUBLIC
+target_include_directories(veil_crypto INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/..
 )
-
-# C++23 features
-target_compile_features(veil_crypto PUBLIC cxx23)

@@ -16,32 +16,14 @@ endif()
 
 # Find dependencies
 find_package(Threads REQUIRED)
-find_package(OpenSSL REQUIRED)
+# OpenSSL optional - can be disabled for build testing
+find_package(OpenSSL QUIET)
 
-# Source groups
+# Source groups - only existing ones
 add_subdirectory(core/crypto)
-add_subdirectory(core/tor)
-add_subdirectory(core/network)
-add_subdirectory(core/database)
+
+# UI components (core header)
 add_subdirectory(ui/components)
-add_subdirectory(ui/renderer)
-add_subdirectory(ui/theme)
-add_subdirectory(ui/animations)
-add_subdirectory(ui/layout)
-add_subdirectory(app)
-
-# Platform-specific
-if(WIN32)
-    add_subdirectory(platform/windows)
-elseif(APPLE)
-    add_subdirectory(platform/macos)
-elseif(LINUX)
-    add_subdirectory(platform/linux)
-endif()
-
-# Tests
-enable_testing()
-add_subdirectory(tests)
 
 # Summary
 message(STATUS "Veil Messenger v${PROJECT_VERSION}")

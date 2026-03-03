@@ -9,6 +9,7 @@
 
 #include <array>
 #include <cstdint>
+#include <cstdint>
 #include <expected>
 #include <optional>
 #include <span>
